@@ -33,7 +33,7 @@ To change the UI port, set `PORT` (default `4173`). The server listens on `127.0
 
 - **Copilot:** Ask a supported question, inspect document citations, or try the refusal suggestion.
 - **Requests:** Create a draft, edit it while it is still a draft, inspect its history, then submit it for approval.
-- **Approvals:** Sign in as a supervisor to review, approve, reject with a reason, or edit and approve submitted requests. An approved request can be executed as a simulated action by using the backend API/Swagger UI.
+- **Approvals:** Sign in as a supervisor to review, approve, reject with a reason, or edit and approve submitted requests. Approved items appear below the queue with a button to run their simulated action; the backend prevents execution before approval or duplicate execution.
 - **Knowledge base:** Ingest a PDF or Markdown document as a supervisor. Embedding ingestion needs a valid backend `GEMINI_API_KEY`; observe provider rate limits when uploading several documents.
 - **AI usage:** View recent model steps, token counts, estimated costs, and correlation IDs as a supervisor.
 
