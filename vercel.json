@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://iti-bm-copilot-api.onrender.com/api/:path*"
+    },
+    {
+      "source": "/actuator/health",
+      "destination": "https://iti-bm-copilot-api.onrender.com/actuator/health"
+    },
+    {
+      "source": "/actuator/health/:path*",
+      "destination": "https://iti-bm-copilot-api.onrender.com/actuator/health/:path*"
+    }
+  ]
+}
