@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7f5" />
+    <title>Misr Copilot | Operations workspace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Misr Copilot home">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <span><strong>Misr Copilot</strong><small>OPERATIONS WORKSPACE</small></span>
+        </a>
+
+        <div class="nav-caption">WORKSPACE</div>
+        <nav class="navigation" aria-label="Workspace">
+          <button class="nav-link active" type="button" data-view="copilot"><span class="nav-icon">✳</span> Copilot <span class="nav-arrow">›</span></button>
+          <button class="nav-link" type="button" data-view="requests"><span class="nav-icon">▤</span> My requests <span class="nav-count" id="request-count">—</span></button>
+          <button class="nav-link supervisor-only hidden" type="button" data-view="approvals"><span class="nav-icon">◷</span> Approvals <span class="nav-count" id="approval-count">—</span></button>
+          <button class="nav-link supervisor-only hidden" type="button" data-view="documents"><span class="nav-icon">▧</span> Knowledge base</button>
+          <button class="nav-link supervisor-only hidden" type="button" data-view="usage"><span class="nav-icon">⌁</span> AI usage</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="security-note"><span class="secure-icon">✓</span><div><strong>Secure workspace</strong><small>Role-based API access</small></div></div>
+          <button id="logout-button" class="logout-button hidden" type="button">Sign out <span>↗</span></button>
+          <div class="sidebar-foot">EDUCATIONAL SIMULATION<br />No real banking transactions</div>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <div class="mobile-brand"><span class="brand-mark">M</span> Misr Copilot</div>
+          <div class="breadcrumbs">Workspace <span>/</span> <strong id="current-breadcrumb">Copilot</strong></div>
+          <div class="topbar-right">
+            <div class="api-state"><span class="state-dot"></span><span id="api-state-label">Checking API</span></div>
+            <div id="user-chip" class="user-chip hidden"><span id="user-initial" class="avatar">—</span><span><strong id="user-name">Signed out</strong><small id="user-role">No active session</small></span></div>
+            <button id="top-login-button" type="button" class="button button-dark button-small">Sign in</button>
+          </div>
+        </header>
+
+        <div id="global-notice" class="global-notice hidden" role="status"></div>
+
+        <section id="login-view" class="login-view">
+          <div class="login-card">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> INTERNAL BANKING OPERATIONS</div>
+            <h1>Welcome back.</h1>
+            <p class="muted">Sign in to test the copilot and service-request workflow.</p>
+            <form id="login-form" class="stack-form">
+              <label>Username<input name="username" autocomplete="username" value="employee1" required /></label>
+              <label>Password<input name="password" type="password" autocomplete="current-password" value="Employee#123" required /></label>
+              <button class="button button-primary full-width" type="submit"><span>Sign in to workspace</span><span>→</span></button>
+              <p id="login-error" class="form-error" role="alert"></p>
+            </form>
+            <div class="demo-hint"><strong>Local demo accounts</strong><span>employee1 / Employee#123</span><span>supervisor1 / Supervisor#123</span></div>
+          </div>
+          <div class="login-aside">
+            <div class="aside-orb"></div>
+            <div class="aside-content">
+              <div class="aside-kicker">BANQUE MISR · CAPSTONE DEMO</div>
+              <h2>Clear answers.<br />Confident service.</h2>
+              <p>Explore approved banking guidance, prepare service requests, and test the supervisor approval flow — all backed by the real project API.</p>
+              <div class="aside-pills"><span>Grounded AI</span><span>Request workflow</span><span>Role protected</span></div>
+            </div>
+            <span class="aside-watermark">BM</span>
+          </div>
+        </section>
+
+        <div id="workspace" class="workspace hidden">
+          <section id="view-copilot" class="page-view active">
+            <div class="page-heading">
+              <div><div class="eyebrow">YOUR BRANCH DESK</div><h1>Good day<span class="heading-period">.</span></h1><p class="muted">Ask a question about approved banking procedures and products.</p></div>
+              <div class="heading-date"><span class="calendar-icon">▦</span><span id="today-date"></span></div>
+            </div>
+            <div class="copilot-layout">
+              <div class="primary-column">
+                <article class="card ask-card">
+                  <div class="card-heading"><div class="card-icon green-icon">✳</div><div><h2>Ask the copilot</h2><p>Answers are grounded in the approved knowledge base.</p></div><span class="live-pill"><i></i> READY</span></div>
+                  <form id="ask-form">
+                    <label class="sr-only" for="question">Ask a banking operations question</label>
+                    <textarea id="question" name="question" rows="3" maxlength="4000" placeholder="e.g. What should I do if a customer reports a lost debit card?" required></textarea>
+                    <div class="ask-footer"><span class="input-hint">Try a suggested question below</span><button id="ask-button" class="button button-primary" type="submit">Ask Copilot <span>→</span></button></div>
+                  </form>
+                  <div class="suggestions"><button type="button" data-question="A customer lost their debit card. What should I do?">Lost card procedure <span>↗</span></button><button type="button" data-question="How can a customer reset their digital banking password?">Digital banking help <span>↗</span></button><button type="button" data-question="What is the weather forecast for Cairo tomorrow?">Test a refusal <span>↗</span></button></div>
+                </article>
+                <article id="answer-card" class="card answer-card hidden">
+                  <div class="answer-topline"><span id="answer-status" class="status-pill">ANSWER</span><span id="answer-correlation" class="correlation-label"></span></div>
+                  <h2 id="answer-title">Copilot response</h2>
+                  <p id="answer-text" class="answer-text"></p>
+                  <div id="citations-section" class="citations-section hidden"><h3>Sources</h3><div id="citations-list" class="citations-list"></div></div>
+                  <div id="draft-section" class="draft-section hidden"><div><strong>Suggested service request</strong><span class="draft-label">COPILOT DRAFT</span></div><pre id="draft-content"></pre><button id="use-draft-button" class="text-button" type="button">Use this draft <span>→</span></button></div>
+                </article>
+                <article class="card workflow-card">
+                  <div class="card-heading"><div class="card-icon lavender-icon">◷</div><div><h2>Service request workflow</h2><p>Drafts belong to the signed-in employee.</p></div></div>
+                  <div class="workflow-steps"><div class="step"><span>01</span><strong>Create draft</strong><small>Capture request details</small></div><span class="step-connector"></span><div class="step"><span>02</span><strong>Submit for review</strong><small>Supervisor approval required</small></div><span class="step-connector"></span><div class="step"><span>03</span><strong>Simulated action</strong><small>Recorded after approval</small></div></div>
+                </article>
+              </div>
+              <aside class="secondary-column">
+                <article class="card tips-card"><div class="card-heading compact"><div class="card-icon blue-icon">✧</div><h2>Get the best answer</h2></div><div class="tip"><span>01</span><p>Ask one clear question at a time.</p></div><div class="tip"><span>02</span><p>Use the exact product or service name.</p></div><div class="tip"><span>03</span><p>Check cited sources before advising a customer.</p></div><div class="tip-foot"><span>ⓘ</span> No evidence? The copilot will say so.</div></article>
+                <article class="card status-card"><div class="status-card-top"><span class="status-symbol">✓</span><span class="status-label">SYSTEM STATUS</span></div><h3 id="health-title">Checking services</h3><p id="health-detail">Connecting to the local backend.</p><div class="status-line"><span>API</span><span id="health-api" class="status-value">—</span></div><div class="status-line"><span>Session</span><span id="health-session" class="status-value">Signed out</span></div><button id="refresh-health" class="text-button" type="button">Refresh status ↗</button></article>
+              </aside>
+            </div>
+          </section>
+
+          <section id="view-requests" class="page-view">
+            <div class="page-heading"><div><div class="eyebrow">EMPLOYEE WORKSPACE</div><h1>Service requests<span class="heading-period">.</span></h1><p class="muted">Create a draft, submit it for review, and follow its status.</p></div><button id="new-request-button" class="button button-primary" type="button">New request <span>＋</span></button></div>
+            <div class="request-grid">
+              <article class="card request-form-card"><div class="card-heading"><div class="card-icon lavender-icon">＋</div><div><h2 id="request-form-title">Create a request</h2><p>All actions are simulated; no real accounts are changed.</p></div></div>
+                <form id="request-form" class="stack-form">
+                  <input type="hidden" name="id" />
+                  <label>Request category<select name="category" required><option value="CARD_SERVICE">Card service</option><option value="DIGITAL_BANKING">Digital banking</option><option value="ACCOUNT_SERVICE">Account service</option><option value="ADDITIONAL_DOCUMENTS">Additional documents</option></select></label>
+                  <div class="form-row"><label>Customer reference<input name="customerReference" maxlength="40" placeholder="e.g. CUST-1001" /></label><label>Card last four<input name="cardLastFour" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="Required for card service" /></label></div>
+                  <label>Request details<textarea name="description" rows="4" maxlength="2000" placeholder="Describe the customer's request and relevant context..." required></textarea></label>
+                  <div class="form-actions"><button id="save-request-button" class="button button-primary" type="submit">Save draft <span>→</span></button><button id="cancel-edit-button" class="button button-quiet hidden" type="button">Cancel edit</button></div>
+                  <p id="request-form-error" class="form-error" role="alert"></p>
+                </form>
+              </article>
+              <article class="card list-card"><div class="list-heading"><div><h2>Your requests</h2><p>Private to your account</p></div><button id="refresh-requests" class="icon-button" aria-label="Refresh requests" type="button">↻</button></div><div id="my-requests" class="request-list"><div class="empty-state">Sign in to load your requests.</div></div></article>
+            </div>
+          </section>
+
+          <section id="view-approvals" class="page-view">
+            <div class="page-heading"><div><div class="eyebrow">SUPERVISOR WORKSPACE</div><h1>Approval queue<span class="heading-period">.</span></h1><p class="muted">Review employee requests before any simulated action is approved.</p></div><button id="refresh-approvals" class="button button-quiet" type="button">↻ Refresh queue</button></div>
+            <div class="approval-summary"><div><span class="summary-icon">◷</span><div><strong id="queue-total">—</strong><small>Pending review</small></div></div><p>Approvals are enforced by the backend. Employee accounts cannot access supervisor actions.</p></div>
+            <div id="approval-queue" class="approval-list"><div class="empty-state">Sign in as a supervisor to load the queue.</div></div>
+            <article class="card approved-card"><div class="list-heading"><div><h2>Approved requests</h2><p>Run the simulated action only after approval.</p></div></div><div id="approved-requests" class="request-list"><div class="empty-state">Approved requests from this session appear here.</div></div></article>
+          </section>
+
+          <section id="view-documents" class="page-view">
+            <div class="page-heading"><div><div class="eyebrow">SUPERVISOR TOOLS</div><h1>Knowledge base<span class="heading-period">.</span></h1><p class="muted">Ingest synthetic policy documents to make them available to the copilot.</p></div><button id="refresh-documents" class="button button-quiet" type="button">↻ Refresh</button></div>
+            <div class="document-grid">
+              <article class="card upload-card"><div class="card-heading"><div class="card-icon blue-icon">↑</div><div><h2>Ingest a document</h2><p>Supported formats follow backend validation.</p></div></div><form id="upload-form" class="upload-form"><label class="upload-drop" for="document-file"><span class="upload-glyph">↑</span><strong>Choose a file to upload</strong><small>PDF or Markdown · max 10 MB</small><input id="document-file" name="file" type="file" accept=".pdf,.md,.markdown,application/pdf,text/markdown" required /></label><button id="upload-button" class="button button-primary full-width" type="submit">Upload document <span>→</span></button><p id="upload-error" class="form-error" role="alert"></p></form></article>
+              <article class="card list-card document-list-card"><div class="list-heading"><div><h2>Indexed documents</h2><p id="document-total">Latest ingestions</p></div></div><div id="document-list" class="document-list"><div class="empty-state">Sign in as a supervisor to load documents.</div></div></article>
+            </div>
+          </section>
+
+          <section id="view-usage" class="page-view">
+            <div class="page-heading"><div><div class="eyebrow">SUPERVISOR TOOLS</div><h1>AI usage<span class="heading-period">.</span></h1><p class="muted">Review model calls, token counts, and estimated costs.</p></div><button id="refresh-usage" class="button button-quiet" type="button">↻ Refresh</button></div>
+            <article class="card usage-card"><div class="list-heading"><div><h2>Recent model calls</h2><p>Up to 100 latest calls from the backend</p></div><span id="usage-total" class="table-total">—</span></div><div class="table-wrap"><table><thead><tr><th>Step / model</th><th>Prompt tokens</th><th>Completion</th><th>Est. cost</th><th>Correlation ID</th><th>Time</th></tr></thead><tbody id="usage-table"><tr><td colspan="6" class="empty-state">Sign in as a supervisor to view usage.</td></tr></tbody></table></div></article>
+          </section>
+
+          <div id="detail-dialog" class="dialog-backdrop hidden" role="presentation">
+            <section class="detail-dialog" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+              <div class="dialog-heading"><div><div class="eyebrow">REQUEST RECORD</div><h2 id="detail-title">Request details</h2></div><button id="close-detail" class="icon-button" aria-label="Close details" type="button">×</button></div>
+              <div id="detail-content" class="detail-content"></div>
+            </section>
+          </div>
+          <div id="edit-dialog" class="dialog-backdrop hidden" role="presentation">
+            <section class="detail-dialog edit-dialog" role="dialog" aria-modal="true" aria-labelledby="edit-title">
+              <div class="dialog-heading"><div><div class="eyebrow">SUPERVISOR DECISION</div><h2 id="edit-title">Edit and approve</h2></div><button id="close-edit" class="icon-button" aria-label="Close form" type="button">×</button></div>
+              <form id="edit-approve-form" class="stack-form">
+                <input type="hidden" name="id" />
+                <label>Category<select name="category"><option value="CARD_SERVICE">Card service</option><option value="DIGITAL_BANKING">Digital banking</option><option value="ACCOUNT_SERVICE">Account service</option><option value="ADDITIONAL_DOCUMENTS">Additional documents</option></select></label>
+                <label>Customer reference<input name="customerReference" maxlength="40" /></label>
+                <label>Card last four<input name="cardLastFour" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" /></label>
+                <label>Description<textarea name="description" rows="4" maxlength="2000"></textarea></label>
+                <p class="muted">Send only the fields you change. The backend requires at least one actual change.</p>
+                <button class="button button-primary full-width" type="submit">Save changes &amp; approve <span>→</span></button>
+                <p id="edit-error" class="form-error" role="alert"></p>
+              </form>
+            </section>
+          </div>
+          <div id="action-dialog" class="dialog-backdrop hidden" role="presentation">
+            <section class="detail-dialog action-dialog" role="dialog" aria-modal="true" aria-labelledby="action-title">
+              <div class="dialog-heading"><div><div class="eyebrow">SUPERVISOR DECISION</div><h2 id="action-title">Reject request</h2></div><button id="close-action" class="icon-button" aria-label="Close form" type="button">×</button></div>
+              <form id="reject-form" class="stack-form"><input type="hidden" name="id" /><label>Reason for rejection<textarea name="reason" rows="4" maxlength="500" placeholder="Explain what needs to be corrected..." required></textarea></label><button class="button button-danger full-width" type="submit">Reject request</button><p id="reject-error" class="form-error" role="alert"></p></form>
+            </section>
+          </div>
+          <div id="toast" class="toast hidden" role="status"></div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
