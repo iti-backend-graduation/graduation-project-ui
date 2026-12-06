@@ -154,6 +154,7 @@ async function checkHealth() {
 
 function setLoggedInView() {
   const loggedIn = Boolean(state.token && state.user);
+  $(".app-shell").classList.toggle("is-authenticated", loggedIn);
   elements.loginView.classList.toggle("hidden", loggedIn);
   elements.workspace.classList.toggle("hidden", !loggedIn);
   $(".nav-caption").classList.toggle("hidden", !loggedIn);
