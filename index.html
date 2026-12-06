@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f5f7f5" />
-    <title>Misr Copilot | Operations workspace</title>
+    <title>BM Copilot | Operations workspace</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -14,9 +14,9 @@
   <body>
     <div class="app-shell">
       <aside class="sidebar">
-        <a class="brand" href="#" aria-label="Misr Copilot home">
-          <span class="brand-mark" aria-hidden="true">M</span>
-          <span><strong>Misr Copilot</strong><small>OPERATIONS WORKSPACE</small></span>
+        <a class="brand" href="#" aria-label="BM Copilot home">
+          <span class="brand-mark" aria-hidden="true">BM</span>
+          <span><strong>BM Copilot</strong><small>OPERATIONS WORKSPACE</small></span>
         </a>
 
         <div class="nav-caption">WORKSPACE</div>
@@ -37,11 +37,12 @@
 
       <main class="main-area">
         <header class="topbar">
-          <div class="mobile-brand"><span class="brand-mark">M</span> Misr Copilot</div>
+          <div class="mobile-brand"><span class="brand-mark" aria-hidden="true">BM</span> BM Copilot</div>
           <div class="breadcrumbs">Workspace <span>/</span> <strong id="current-breadcrumb">Copilot</strong></div>
           <div class="topbar-right">
             <div class="api-state"><span class="state-dot" aria-hidden="true"></span><span id="api-state-label">Checking API</span></div>
             <div id="user-chip" class="user-chip hidden"><span id="user-initial" class="avatar">—</span><span><strong id="user-name">Signed out</strong><small id="user-role">No active session</small></span></div>
+            <button id="mobile-logout-button" type="button" class="button button-quiet button-small mobile-logout hidden">Sign out</button>
             <button id="top-login-button" type="button" class="button button-dark button-small">Sign in</button>
           </div>
         </header>
@@ -137,7 +138,7 @@
           <section id="view-documents" class="page-view">
             <div class="page-heading"><div><div class="eyebrow">SUPERVISOR TOOLS</div><h1>Knowledge base<span class="heading-period">.</span></h1><p class="muted">Ingest synthetic policy documents to make them available to the copilot.</p></div><button id="refresh-documents" class="button button-quiet" type="button"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.6-2L20 12M4 12l2.8 5a7 7 0 0 0 11.6-2"/></svg><span>Refresh</span></button></div>
             <div class="document-grid">
-              <article class="card upload-card"><div class="card-heading"><div class="card-icon blue-icon"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M4 16v4h16v-4"/></svg></div><div><h2>Ingest a document</h2><p>Supported formats follow backend validation.</p></div></div><form id="upload-form" class="upload-form"><label class="upload-drop" for="document-file"><span class="upload-glyph"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M4 16v4h16v-4"/></svg></span><strong>Choose a file to upload</strong><small>PDF or Markdown · max 10 MB</small><input id="document-file" name="file" type="file" accept=".pdf,.md,.markdown,application/pdf,text/markdown" required /></label><button id="upload-button" class="button button-primary full-width" type="submit">Upload document <svg class="ui-icon button-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button><p id="upload-error" class="form-error" role="alert"></p></form></article>
+              <article class="card upload-card"><div class="card-heading"><div class="card-icon blue-icon"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M4 16v4h16v-4"/></svg></div><div><h2>Ingest a document</h2><p>Supported formats follow backend validation.</p></div></div><form id="upload-form" class="upload-form"><label class="upload-drop" for="document-file"><span class="upload-glyph"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M4 16v4h16v-4"/></svg></span><strong id="upload-file-name" aria-live="polite">Choose a file to upload</strong><small id="upload-file-hint">PDF or Markdown · max 10 MB</small><input id="document-file" name="file" type="file" accept=".pdf,.md,.markdown,application/pdf,text/markdown" required /></label><button id="upload-button" class="button button-primary full-width" type="submit">Upload document <svg class="ui-icon button-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button><p id="upload-error" class="form-error" role="alert"></p></form></article>
               <article class="card list-card document-list-card"><div class="list-heading"><div><h2>Indexed documents</h2><p id="document-total">Latest ingestions</p></div></div><div id="document-list" class="document-list"><div class="empty-state">Sign in as a supervisor to load documents.</div></div><p id="document-error" class="form-error" role="alert"></p></article>
             </div>
           </section>

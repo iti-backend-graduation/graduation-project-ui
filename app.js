@@ -17,6 +17,7 @@ const elements = {
   loginForm: $("#login-form"),
   loginError: $("#login-error"),
   logout: $("#logout-button"),
+  mobileLogout: $("#mobile-logout-button"),
   userChip: $("#user-chip"),
   topLogin: $("#top-login-button"),
   apiState: $("#api-state-label"),
@@ -158,6 +159,7 @@ function setLoggedInView() {
   $(".nav-caption").classList.toggle("hidden", !loggedIn);
   $(".navigation").classList.toggle("hidden", !loggedIn);
   elements.logout.classList.toggle("hidden", !loggedIn);
+  elements.mobileLogout.classList.toggle("hidden", !loggedIn);
   elements.topLogin.classList.toggle("hidden", loggedIn);
   elements.userChip.classList.toggle("hidden", !loggedIn);
   $$(".supervisor-only").forEach((item) => item.classList.toggle("hidden", state.user?.role !== "SUPERVISOR"));
@@ -856,6 +858,7 @@ async function uploadDocument(event) {
   try {
     const result = await api("/api/admin/documents", { method: "POST", body: data });
     $("#document-file").value = "";
+    updateUploadSelection();
     const refreshed = await loadDocuments();
     if (result?.status === "ALREADY_INGESTED") {
       showToast(`${file.name} was already indexed; no duplicate was created.`);
@@ -868,6 +871,15 @@ async function uploadDocument(event) {
   } finally {
     button.disabled = false;
   }
+}
+
+function updateUploadSelection() {
+  const file = $("#document-file").files[0];
+  $("#upload-file-name").textContent = file?.name ?? "Choose a file to upload";
+  $("#upload-file-hint").textContent = file
+    ? `${(file.size / (1024 * 1024)).toFixed(2)} MB · click to change`
+    : "PDF or Markdown · max 10 MB";
+  $("#upload-form").classList.toggle("has-file", Boolean(file));
 }
 
 async function loadUsage(correlationId = $("#usage-correlation").value.trim()) {
@@ -1021,11 +1033,13 @@ elements.loginForm.addEventListener("submit", async (event) => {
   }
 });
 
-elements.logout.addEventListener("click", () => {
+function signOut() {
   clearSession();
   clearNotice();
   activateView("copilot");
-});
+}
+elements.logout.addEventListener("click", signOut);
+elements.mobileLogout.addEventListener("click", signOut);
 elements.topLogin.addEventListener("click", () => {
   elements.loginView.scrollIntoView({ behavior: "smooth", block: "start" });
   $("#login-username").focus({ preventScroll: true });
@@ -1049,6 +1063,7 @@ $("#usage-filter-form").addEventListener("submit", (event) => {
 });
 $("#refresh-health").addEventListener("click", checkHealth);
 $("#upload-form").addEventListener("submit", uploadDocument);
+$("#document-file").addEventListener("change", updateUploadSelection);
 $("#edit-approve-form").addEventListener("submit", submitEditApprove);
 $("#reject-form").addEventListener("submit", rejectRequest);
 $("#use-draft-button").addEventListener("click", useCopilotDraft);
