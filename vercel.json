@@ -3,15 +3,15 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://iti-bm-copilot-api.onrender.com/api/:path*"
+      "destination": "https://copilot-api-production-2de4436a.up.railway.app/api/:path*"
     },
     {
       "source": "/actuator/health",
-      "destination": "https://iti-bm-copilot-api.onrender.com/actuator/health"
+      "destination": "https://copilot-api-production-2de4436a.up.railway.app/actuator/health"
     },
     {
       "source": "/actuator/health/:path*",
-      "destination": "https://iti-bm-copilot-api.onrender.com/actuator/health/:path*"
+      "destination": "https://copilot-api-production-2de4436a.up.railway.app/actuator/health/:path*"
     }
   ],
   "builds": [
